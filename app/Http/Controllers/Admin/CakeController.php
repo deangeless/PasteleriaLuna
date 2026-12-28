@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Cake;
+use Illuminate\Http\Request;
+
+class CakeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $cakes = Cake::latest()->get();
+
+        return view('admin.cakes.index', compact('cakes'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view ('admin.cakes.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        Cake::create($this->validated($request));
+
+        return redirect()->route('admin.cakes.index')
+            ->with('success', 'Pastel creado correctamente.');
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Cake $cake)
+    {
+        return view ('admin.cakes.edit', compact('cake'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Cake $cake)
+    {
+        $cake->update($this->validated($request));
+
+        return redirect()->route('admin.cakes.index')
+            ->with('success', 'Pastel actualizado correctamente');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Cake $cake)
+    {
+        $cake->delete();
+
+        return redirect()->route('admin.cakes.index')
+            ->with('success', 'Pastel eliminado correctamente');
+
+    }
+
+    private function validated(Request $request): array
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'description' => 'nullable|string',
+            'price' => 'required|numeric|min:0',
+        ],[
+            'name.required' => 'Debes agregar un nombre al pastel.',
+            'name.max' => 'El nombre debe tener 100 caracteres o menos',
+            'price.required' => 'Debes agregar un precio',
+            'price.numeric' => 'El precio debe ser un numero',
+            'price.min' => 'El precio no puede ser negativo',
+        ]);
+
+        $validated['is_available'] = $request->boolean('is_available');
+
+        return $validated;
+
+    }
+
+}
