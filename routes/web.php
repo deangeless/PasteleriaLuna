@@ -11,4 +11,6 @@ Route::get('/cakes/{cake}', [CakeController::class, 'show']);
 
 Route::prefix('admin')->name('admin.')->group(function (){
     Route::resource('cakes', AdminCakeController::class)->except(['show']);
+    Route::patch('cakes/{cake}/toggle-availability', [AdminCakeController::class, 'toggleAvailability'])
+        ->name('cakes.toggle-availability');
 });

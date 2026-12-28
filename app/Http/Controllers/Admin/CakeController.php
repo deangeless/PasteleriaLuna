@@ -69,6 +69,21 @@ class CakeController extends Controller
 
     }
 
+    public function toggleAvailability(Cake $cake)
+    {
+        if($cake->isAvailable()){
+            $cake->markAsUnavailable();
+            $message = 'Pastel marcado como no disponible.';
+        } else{
+            $cake->markAsAvailable();
+            $message = 'Pastel marcado como disponible.';
+        }
+
+        return redirect()->route('admin.cakes.index')
+            ->with('success', $message);
+
+    }
+
     private function validated(Request $request): array
     {
         $validated = $request->validate([

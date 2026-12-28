@@ -28,7 +28,18 @@
                             @endif
                         </td>
                         <td class="text-end">
-                            <a href="{{ route('admin.cakes.edit', $cake) }}" class="btn btn-outline-dark btn-sm">Editar</a>
+
+                            <form method="POST" action="{{ route('admin.cakes.toggle-availability', $cake) }}" class="d-inline">
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit" class="btn btn-outline-dark btn-sm">
+                                    {{ $cake->isAvailable() ? 'Desactivar' : 'Activar' }}
+                                </button>
+
+                            </form>
+
+                            <a href="{{ route('admin.cakes.edit', $cake) }}" class="btn btn-outline-success btn-sm">Editar</a>
 
                             <form method="POST" action="{{ route('admin.cakes.destroy', $cake) }}" class="d-inline"
                                   onsubmit="return confirm('¿Eliminar este pastel?')">
