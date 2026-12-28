@@ -7,3 +7,29 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.navbar-luna{
+
+    background-color: #D29E9E;
+
+}
+
+body{
+    background: #f8f9fa;
+    font-family: 'Roboto', sans-serif;
+}
+
+.title-luna{
+    color: #805152;
+}
+
+.btn-outline-luna {
+    color: #D29E9E;
+    border: 1px solid #D29E9E;
+}
+
+.btn-outline-luna:hover {
+    color: white;
+    background-color: #D29E9E;
+    border-color: #D29E9E;
+}

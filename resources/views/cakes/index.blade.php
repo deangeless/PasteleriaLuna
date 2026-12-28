@@ -1,13 +1,15 @@
-<h1>Pastelería Luna</h1>
+<x-layout title="Catálogo - Pasteleria Luna">
 
-@forelse($cakes as $cake)
-    <article>
-        <h2>
-            <a href="{{ url('/cakes/' . $cake->id) }}">{{ $cake->name }}</a>
-        </h2>
-        <p>{{ $cake->description }}</p>
-        <p>${{ number_format($cake->price, 2) }}</p>
-    </article>
-@empty
-    <p>Por ahora no hay pasteles disponibles.</p>
-@endforelse
+    <h1 class="fw-light mb-4 title-luna">Nuestros pasteles</h1>
+
+    <div class="row g-4">
+        @forelse($cakes as $cake)
+            <div class="col-12 col-md-6 col-lg-4">
+                <x-cake-card :cake="$cake" />
+            </div>
+        @empty
+            <p>Por ahora no hay pasteles disponibles.</p>
+        @endforelse
+    </div>
+
+</x-layout>
