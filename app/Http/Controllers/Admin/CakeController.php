@@ -12,11 +12,21 @@ class CakeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $cakes = Cake::latest()->get();
 
-        return view('admin.cakes.index', compact('cakes'));
+        $availability = $request->query('availability', 'all');
+
+        $cakes = Cake::latest()
+            ->when($availability === 'available', function ($query) {
+                $query -> where('is_available', true);
+            })
+            ->when($availability === 'unavailable', function ($query) {
+                $query -> where('is_available', false);
+            })
+            ->get();
+
+        return view('admin.cakes.index', compact('cakes', 'availability'));
     }
 
     /**
